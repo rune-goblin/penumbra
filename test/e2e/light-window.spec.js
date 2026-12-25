@@ -185,6 +185,26 @@ test('a number box drags sideways: the light follows, and it saves once on relea
   await close(gmPage, sheet);
 });
 
+test("Rotation's dial turns the gobo as its arm is dragged, and saves on release", async ({ gmPage }, testInfo) => {
+  const ROTATION = 'flags.penumbra.gobo.rotation', rotation = () => gmPage.evaluate(async () => (await e2e.saved()).flags.penumbra.gobo.rotation ?? null);
+  await gmPage.evaluate(() => e2e.light.update({ 'flags.penumbra.gobo': { image: 'grid', projection: 'flat' } }));
+  const sheet = await open(gmPage);
+  await sheet.locator('nav [data-tab]', { hasText: 'Gobo' }).click();
+  const box = sheet.locator(`[name="${ROTATION}"]`), dial = box.locator('xpath=..').locator('.pn-dial');
+  await dial.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await dial.boundingBox(), [cx, cy] = [x + width / 2, y + height / 2];
+  await gmPage.mouse.move(cx, cy - 10);
+  await gmPage.mouse.down();
+  await gmPage.mouse.move(cx + 60, cy - 60, { steps: 6 });
+  const during = await gmPage.evaluate((name) => [e2e.field(name).value, e2e.light.flags.penumbra.gobo.rotation], ROTATION);
+  await testInfo.attach('dial', { body: await sheet.screenshot(), contentType: 'image/png' });
+  const before = await rotation();
+  await gmPage.mouse.up();
+  await expect.poll(rotation).toBe(45);
+  expect({ during, before }).toEqual({ during: ['45', 45], before: null });
+  await close(gmPage, sheet);
+});
+
 test("a spotlight's aim dragged on the map with its window open moves the beam, and an edit made before still goes back", async ({ gmPage }) => {
   const sheet = await open(gmPage);
   await setType(gmPage, sheet, 'Spotlight', 'spot');

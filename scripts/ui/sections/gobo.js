@@ -31,7 +31,7 @@ function placementFields(g, lightType) {
     { key: "tile", options: tileModes(g, lightType), default: defaultTile(lightType) },
     { key: "scale", pair: ["scaleX", "scaleY"], step: 0.05, default: scale, link: true },
     { key: "offset", pair: ["offsetX", "offsetY"], step: 0.05, default: 0 },
-    { key: "rotation", min: -180, max: 180, step: 1, unit: "°", default: 0 }
+    { key: "rotation", dial: true, min: -180, max: 180, step: 1, unit: "°", default: 0 }
   ];
 }
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 - **A number box drags sideways.** Right raises the number and left lowers it, while the light follows. Shift is ten times as fast and Alt a tenth. Click the box to type. With Scale's link on, a drag or an arrow key moves both numbers.
+- **A gobo's Rotation is a dial.** Drag its arm round the circle and the image turns with it. Shift snaps to 15°, and the number box takes an exact angle.
 - **Fit and Tile list each choice once.** The default shows by its plain name, "Off", in place of "Default (Off)" beside "Off".
 - **The scroll bar of the light window follows a long drag.** After about half a second it jumped back to where the drag had been.
 - **Two GMs can edit one light at once.** Closing the light window without saving puts back your own changes and keeps the other GM's.
