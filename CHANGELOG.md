@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Fit and Tile list each choice once.** The default shows by its plain name, "Off", in place of "Default (Off)" beside "Off".
+- **The scroll bar of the light window follows a long drag.** After about half a second it jumped back to where the drag had been.
 - **Two GMs can edit one light at once.** Closing the light window without saving puts back your own changes and keeps the other GM's.
 - **Closing the light window undoes an edit made before a change of type or a preset.** Only the type or the preset went back, and the earlier edit stayed.
 - **Penumbra's light window is a sheet of its own, Penumbra Light Sheet.** Lights open it unless you or another module chose another. In another module's light sheet Penumbra adds its sections, and Foundry saves the changes.

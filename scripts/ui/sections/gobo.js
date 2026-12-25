@@ -108,10 +108,10 @@ export function buildSheetSection(doc, ui, lightType) {
 
 // A lamp's Projection decides whether Tile lists Off. An Off the field held shows as the Repeat an Omni lamp draws.
 function offerOff(tile, offered, word) {
-  const off = tile.querySelector('option[value="off"]');
-  if (offered && !off) tile.options[0].after(new Option(word, "off"));
+  const off = tile.querySelector('option[value="off"], option[data-stands-for="off"]');
+  if (offered && !off) tile.prepend(new Option(word, "off"));
   if (offered || !off) return;
-  if (tile.value === "off") tile.value = "repeat";
+  if (tile.value === "off") kit.showValue(tile, "repeat");
   off.remove();
 }
 
