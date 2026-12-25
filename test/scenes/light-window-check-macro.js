@@ -67,13 +67,13 @@
     baseline: [close, ...features, { do: "update", type: "AmbientLight", id: "aim", changes: { x: 960, y: 900 } }, { do: "update", type: "AmbientLight", id: "lamp", changes: { x: 960, y: 500 } }, pan],
     steps: [
       {
-        title: "The beam follows its target", conditions: "The spotlight's window is open. Its pool, the oval of light on the floor, lies below the lamp on the map.", you: "Choose Lighting Controls. Drag the target's icon, in the pool, down the map.",
-        expect: "The spotlight's pool moves down the map with the icon, and the window stays open.", pass: "The pool follows the icon.", fail: "The pool stays, jumps on release only, or the window closes.",
+        title: "The beam follows its target", conditions: "The spotlight's window is open. Its pool, the oval of light on the floor, lies below the lamp on the map.", you: "First look at Light Type, at the top of the light's window: Spotlight is highlighted. If it is not, stop and press Fail. Then choose Lighting Controls. Drag the target's icon, in the pool, down the map.",
+        expect: "The spotlight's pool moves down the map with the icon, and the window stays open.", pass: "The pool follows the icon.", fail: "The pool stays, jumps on release only, the window closes, or Light Type is not Spotlight.",
         setup: [open]
       },
       {
-        title: "The fields follow the lamp", conditions: "The spotlight's window is open. Its Y coordinate reads 500.", you: "Choose Lighting Controls. Drag the lamp's icon up the map, let go, and look at the coordinates under Light Placement.",
-        expect: "The Y coordinate is lower than 500.", pass: "Y is lower than 500.", fail: "Y still reads 500.",
+        title: "The fields follow the lamp", conditions: "The spotlight's window is open. Its Y coordinate reads 500.", you: "First look at Light Type, at the top of the light's window: Spotlight is highlighted. If it is not, stop and press Fail. Then choose Lighting Controls. Drag the lamp's icon up the map, let go, and look at the coordinates under Light Placement.",
+        expect: "The Y coordinate is lower than 500.", pass: "Y is lower than 500.", fail: "Y still reads 500, or Light Type is not Spotlight.",
         setup: [open]
       }
     ]
