@@ -4,6 +4,7 @@
 - **A number box drags sideways.** Right raises the number and left lowers it, while the light follows. Shift is ten times as fast and Alt a tenth. Click the box to type. With Scale's link on, a drag or an arrow key moves both numbers.
 - **The light window reads properly in Foundry's light theme.** Its pinned top and bottom were dark, with dark text on them. Defaults, units and small notes have more contrast in both themes.
 - **Each section folds from its top left corner.** The box's edge runs down from the arrow, and a folded section is its title and a straight line. The boxes have more room inside, and section titles have no icons.
+- **The groups inside a section have full-size titles**, with their rows indented underneath.
 - **Greyed-out rows are easier to read.** They show at 70% strength, up from 45%.
 - **Units stand inside their number boxes.** The boxes in Penumbra's sections end level with the menus.
 - **A gobo's Rotation is a dial.** Drag its arm round the circle and the image turns with it. Shift snaps to 15°, and the number box takes an exact angle.
