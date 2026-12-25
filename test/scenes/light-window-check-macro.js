@@ -15,7 +15,8 @@
   const field = (name, value) => ({ do: "field", name, value });
   // The subject stands in the gap between the checks panel and the light's window.
   const pan = { do: "pan", x: 900, y: 800, scale: 0.6 };
-  const features = [{ do: "setting", key: `${ID}.volumes.enabled`, value: true }, { do: "setting", key: `${ID}.bounce.enabled`, value: true }].filter(({ key }) => game.settings.settings.has(key));
+  const settings = ["softShadows", "spot", "bounce", "volumes"].map(key => `${ID}.${key}.enabled`);
+  const features = settings.map(key => ({ do: "setting", key, value: true, reload: true }));
   const data = {
     width: 2000, height: 1600, padding: 0, grid: { size: 100, distance: 5, units: "ft" }, tokenVision: false, fog: { mode: CONST.FOG_EXPLORATION_MODES.DISABLED },
     environment: { darknessLevel: 1, globalLight: { enabled: false } }, background: { color: "#8a8a8a" }
@@ -63,11 +64,11 @@
         { x: 960, y: 500, elevation: 20, name: "Lamp", config: { dim: 40, bright: 20, color: "#ffffff", alpha: 0.5 }, flags: { ...mark, [ID]: { spot: { role: "source", targetId: target, cone: 40, range: 60 } } } }
       ], { keepId: true });
     },
-    baseline: [close, { do: "update", type: "AmbientLight", id: "aim", changes: { x: 960, y: 900 } }, { do: "update", type: "AmbientLight", id: "lamp", changes: { x: 960, y: 500 } }, pan],
+    baseline: [close, ...features, { do: "update", type: "AmbientLight", id: "aim", changes: { x: 960, y: 900 } }, { do: "update", type: "AmbientLight", id: "lamp", changes: { x: 960, y: 500 } }, pan],
     steps: [
       {
-        title: "The beam follows its target", conditions: "The spotlight's window is open. Its light radius lies below the lamp on the map.", you: "Choose Lighting Controls. Drag the target's icon, in the light radius, down the map.",
-        expect: "The light radius moves down the map with the icon, and the window stays open.", pass: "The light radius follows the icon.", fail: "The light radius stays, jumps on release only, or the window closes.",
+        title: "The beam follows its target", conditions: "The spotlight's window is open. Its pool, the oval of light on the floor, lies below the lamp on the map.", you: "Choose Lighting Controls. Drag the target's icon, in the pool, down the map.",
+        expect: "The spotlight's pool moves down the map with the icon, and the window stays open.", pass: "The pool follows the icon.", fail: "The pool stays, jumps on release only, or the window closes.",
         setup: [open]
       },
       {
@@ -78,5 +79,5 @@
     ]
   };
 
-  return guided.api.build({ test, report: { modules: NEEDS, settings: [], calls: [`${ID}:status`] }, scenes: [lamp, spot] });
+  return guided.api.build({ test, report: { modules: NEEDS, settings, calls: [`${ID}:status`] }, scenes: [lamp, spot] });
 })();
