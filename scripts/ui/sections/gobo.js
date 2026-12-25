@@ -72,7 +72,7 @@ export function buildSheetSection(doc, ui, lightType) {
   const point = lightType === "point";
   const rows = goboRows(ui, lightType, readFlag(doc, FLAGS.gobo));
   const card = game.user?.isGM && previewApi() ? ui.sub("pn:gobo:place", L("Placement"), previewApi().cardHtml({ side: rows.place, sideGrid: true }), { grid: false, cls: "pn-gobo-place" }) : ui.grid(rows.place);
-  const fieldset = ui.section("pn:gobo", L("Section"), rows.imageSub + card + rows.motion, { icon: "fas fa-shapes", cls: "pn-gobo" });
+  const fieldset = ui.section("pn:gobo", L("Section"), rows.imageSub + card + rows.motion, { cls: "pn-gobo" });
   const image = fieldset.querySelector(`[name="${name("image")}"]`);
   const path = fieldset.querySelector(`[name="${name("path")}"]`);
   const projection = fieldset.querySelector(`[name="${name("projection")}"]`);
