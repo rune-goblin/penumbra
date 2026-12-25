@@ -20,7 +20,6 @@ import { feature as elevated } from "./light/types/point/elevated.js";
 import { feature as brightnessOff } from "./light/look/brightness-off.js";
 import { feature as motion } from "./light/animate/motion.js";
 import { feature as live } from "./light/animate/live.js";
-import { feature as liveColors } from "./ui/live-colors.js";
 import { feature as follow } from "./light/animate/follow.js";
 import { feature as sightPace } from "./host/frame/sight-pace.js";
 import { feature as gobo } from "./light/gobo/index.js";
@@ -56,7 +55,6 @@ start([
   brightnessOff,
   motion,
   live,
-  liveColors,
   follow,
   sightPace,
   gobo,

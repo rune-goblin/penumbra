@@ -1,4 +1,3 @@
-import { kit } from "../panel.js";
 import { drawEdits } from "./draw-edits.js";
 import * as fieldMenu from "./field-menu.js";
 import { windowOf } from "./sheet.js";

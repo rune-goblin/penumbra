@@ -90,9 +90,6 @@ exports[`settings and hooks > the files that listen to every other hook, in the 
   "penumbraLive": [
     "effects/volumes/index.js",
   ],
-  "penumbraLiveColors": [
-    "ui/live-colors.js",
-  ],
   "penumbraQuality": [
     "effects/soft-shadows/index.js",
     "effects/volumes/index.js",

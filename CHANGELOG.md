@@ -5,6 +5,7 @@
 - **Closing the light window undoes an edit made before a change of type or a preset.** Only the type or the preset went back, and the earlier edit stayed.
 - **Penumbra's light window is a sheet of its own, Penumbra Light Sheet.** Lights open it unless you or another module chose another. In another module's light sheet Penumbra adds its sections, and Foundry saves the changes.
 - **Penumbra can draw another module's shade in its lights.** The next Wall Murals hands over its texture through `api.provideShade`, in place of patching the light shaders beside Penumbra. The order the two modules load in could drop a mural's shadow.
+- **Live colour pickers no longer reach into other windows, and their setting is gone.** The light window still shows a colour as you pick it. Elsewhere, the token and scene settings included, a colour applies when its picker closes, as in the rest of Foundry.
 - For other modules: `api.readLight(source)` gives a light's type, place, height, floor, direction and bulb as its shadows use them. `api.qualityLevel()` gives the Quality level from 1 to 5, and the `penumbraQuality` hook carries it on each change.
 - **An animated light keeps moving when a patch reaches its shader after it is drawn.** Its animation froze until the light was rebuilt.
 
