@@ -161,6 +161,30 @@ test('a light dragged on the map with its window open shows its place in the fie
   expect((await saved(gmPage)).x, 'the light stays where it was dropped').toBe(at.x);
 });
 
+test('a number box drags sideways: the light follows, and it saves once on release', async ({ gmPage }) => {
+  const OFFSET = 'flags.penumbra.gobo.offsetX';
+  await gmPage.evaluate(() => e2e.light.update({ 'flags.penumbra.gobo': { image: 'grid', projection: 'flat', offsetX: 0 } }));
+  const sheet = await open(gmPage);
+  await sheet.locator('nav [data-tab]', { hasText: 'Gobo' }).click();
+  const box = sheet.locator(`[name="${OFFSET}"]`);
+  await box.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await box.boundingBox(), at = [x + width / 2, y + height / 2];
+  await gmPage.evaluate(() => { e2e.saves = 0; Hooks.on('updateAmbientLight', () => { e2e.saves++; }); });
+  await gmPage.mouse.move(...at);
+  expect(await box.evaluate((el) => getComputedStyle(el).cursor)).toBe('ew-resize');
+  await gmPage.mouse.down();
+  await gmPage.mouse.move(at[0] + 40, at[1] + 5, { steps: 10 });
+  const during = await gmPage.evaluate(async (name) => ({ field: Number(e2e.field(name).value), light: e2e.light.flags.penumbra.gobo.offsetX, saves: e2e.saves, saved: (await e2e.saved()).flags.penumbra.gobo.offsetX }), OFFSET);
+  await gmPage.mouse.up();
+  await expect.poll(() => gmPage.evaluate(async () => (await e2e.saved()).flags.penumbra.gobo.offsetX)).toBe(0.5);
+  expect(during).toEqual({ field: 0.5, light: 0.5, saves: 0, saved: 0 });
+  await box.click();
+  await gmPage.keyboard.type('0.2');
+  await gmPage.keyboard.press('Tab');
+  await expect.poll(() => gmPage.evaluate(async () => (await e2e.saved()).flags.penumbra.gobo.offsetX)).toBe(0.2);
+  await close(gmPage, sheet);
+});
+
 test("a spotlight's aim dragged on the map with its window open moves the beam, and an edit made before still goes back", async ({ gmPage }) => {
   const sheet = await open(gmPage);
   await setType(gmPage, sheet, 'Spotlight', 'spot');
