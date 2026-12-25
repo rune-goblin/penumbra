@@ -19,14 +19,14 @@
 .pn-section.pn-plain { border: none; padding: 0; margin: 0 0 0.1rem; }
 .pn-type-label { flex: 0 0 auto; font-weight: 600; margin-right: 0.2rem; white-space: nowrap; text-transform: capitalize; }
 
-/* With the Preview switch (the kit's footer switch) off, fields changed since opening glow red. */
+/* With the Preview switch off, the fields whose edits wait glow red. The panel kit marks them. */
 /* Changed fields: the value boxes and menus, not sliders. */
-.pn-changed :is(input:not([type="range"]):not([type="checkbox"]), select, textarea, color-picker, multi-select),
-:is(input:not([type="range"]):not([type="checkbox"]), select, textarea, color-picker).pn-changed {
+[data-panel-waiting] :is(input:not([type="range"]):not([type="checkbox"]), select, textarea, color-picker, multi-select),
+:is(input:not([type="range"]):not([type="checkbox"]), select, textarea, color-picker)[data-panel-waiting] {
   outline: 2px solid #e04040 !important; outline-offset: 1px; background-color: rgba(224, 64, 64, 0.15) !important;
 }
-.pn-changed input[type="checkbox"], input[type="checkbox"].pn-changed { outline: 2px solid #e04040; outline-offset: 1px; }
-.form-group.pn-changed > label, .pn-row.pn-changed > .pn-label { color: #ff7070; }
+[data-panel-waiting] input[type="checkbox"], input[type="checkbox"][data-panel-waiting] { outline: 2px solid #e04040; outline-offset: 1px; }
+.form-group[data-panel-waiting] > label, .pn-row[data-panel-waiting] > .pn-label { color: #ff7070; }
 
 /* ---------- A spotlight target's sheet: name, position, elevation only ---------- */
 .pn-target-hide { display: none !important; }

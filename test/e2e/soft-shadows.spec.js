@@ -402,7 +402,7 @@ test("the light sheet's Soft Shadows fields change the light as they change, Pre
   await set('bulb', '3');
   await gmPage.waitForFunction(() => e2e.api.config(e2e.source('room')).size === 1.5);
   const edited = await state();
-  const preview = sheet.locator('footer .pn-footer-switch input');
+  const preview = sheet.locator('footer .panel-footer-switch input');
   await preview.uncheck();
   await gmPage.waitForFunction((size) => e2e.api.config(e2e.source('room')).size === size, before.size);
   await preview.check();

@@ -3,7 +3,7 @@ import { flagField } from "../../host/scene/flags.js";
 import { kit } from "../panel.js";
 import { IGNORED_FIELDS } from "../sections/directional.js";
 import { SOURCE_IGNORED_FIELDS } from "../sections/spot.js";
-import { animationTab, ensureTab } from "./tab-nav.js";
+import { ownTab } from "./tab-nav.js";
 import { lightLabels } from "../../light/names.js";
 
 const { helpOf } = kit;
@@ -329,26 +329,11 @@ function hideAdvancedTab(app, content, adv) {
   if (adv.classList.contains("active")) app.changeTab("basic", group);
 }
 
-// The nav entry copies Light Animation's, so core's tabs switch to it.
+// The sheet's own Gobo tab, or in another module's sheet one made here. Without tabs the section goes among the rest.
 function placeGoboTab(app, content, goboSection) {
-  const anim = animationTab(content);
-  let tab = content.querySelector(".tab.pn-gobo-tab");
-  if (!goboSection) { tab?.remove(); content.querySelector(".pn-gobo-nav")?.remove(); return false; }
-  if (!anim.section || !anim.nav) return false;
-  if (!tab) {
-    tab = document.createElement("section");
-    tab.className = "tab pn-gobo-tab";
-    tab.dataset.tab = "gobo";
-    tab.dataset.group = anim.group;
-  }
-  const after = content.querySelector(".tab.pv-tab") ?? anim.section;
-  if (after.nextElementSibling !== tab) after.after(tab);
-  if (goboSection.parentElement !== tab) tab.append(goboSection);
-  ensureTab(app, content, anim, {
-    tab: "gobo", section: tab, cls: "pn-gobo-nav", icon: "fa-solid fa-shapes", label: game.i18n.localize("PENUMBRA.Gobo.Section"),
-    navAfter: content.querySelector('.pv-nav[data-tab="volumes"]') ?? anim.nav
-  });
-  return true;
+  const tab = ownTab(app, content, "gobo");
+  if (tab && goboSection && goboSection.parentElement !== tab) tab.append(goboSection);
+  return !!tab;
 }
 
 // Above the tab bar, so it shows on every tab; without tabs, first in the form after a header.

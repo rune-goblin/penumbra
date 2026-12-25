@@ -31,7 +31,10 @@ import { feature as perf } from "./ui/settings/perf-panel.js";
 import { feature as lightConfig } from "./ui/light-sheet/index.js";
 import { feature as sceneConfig } from "./ui/scene-config.js";
 import { feature as migration } from "./host/settings/migration.js";
+import { offerLightWindow } from "./ui/light-sheet/sheet.js";
 import { start } from "./host/lifecycle/start.js";
+
+offerLightWindow();
 
 start([
   general,

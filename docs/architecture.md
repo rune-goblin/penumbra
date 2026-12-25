@@ -79,7 +79,7 @@ The layout is shared with Slow Doors and Wall Profile (decided 2026-12-20, under
 | `host/` | The services listed below, in `lifecycle/`, `settings/`, `frame/`, `render/`, `scene/` and `walls/` | `game`, `canvas`, `CONFIG`, `foundry`, `Hooks`, `PIXI` |
 | `light/` | `types/` (point and elevated, spot, directional, and what they share), `gobo/` (settings, textures, the shader patch, motion, uniform values), `shape/` (the shape's polygon, hard cut and finish, the mask service), `animate/` (motions, follow, live changes), `marker/` (what replaces Foundry's `controlIcon` for a spotlight or directional light, Visualize), `look/` (projection, Brightness 0, dark targets, another module's shade), the descriptor, the reading other modules get of a light, light names | as `host/` |
 | `effects/` | `soft-shadows/`, `bounce/`, `volumes/`, `exposure` | as `host/` |
-| `ui/` | `light-sheet/` (the Ambient Light sheet: its feature, live session, layout, type buttons, field menu, presets, macros, Gobo preview), `canvas/` (snapping, Q / E, keybindings, the Lighting tools), `settings/` (the settings window, the performance panel), `sections/` (one sheet section per feature), `scene-config`, `live-colors`, `panel` | as `host/`, plus `document` and the panel kit |
+| `ui/` | `light-sheet/` (the Ambient Light window: its feature, sheet class, drawing of live edits, layout, type buttons, field menu, presets, macros, Gobo preview; the panel kit's session holds the edits), `canvas/` (snapping, Q / E, keybindings, the Lighting tools), `settings/` (the settings window, the performance panel), `sections/` (one sheet section per feature), `scene-config`, `live-colors`, `panel` | as `host/`, plus `document` and the panel kit |
 
 ### Host services
 
@@ -217,7 +217,7 @@ A unit test parses the imports of every file in `scripts/` and fails on a breach
 3. `core/` references no host global.
 4. Raw `flags[MODULE_ID]` access appears only in `host/scene/flags.js`.
 5. `libWrapper` and direct prototype assignment appear only in `host/lifecycle/wrap.js`.
-6. The panel kit's `components/` are imported only under `ui/`, and its `foundry/` only under `host/`. Its `lib/` is pure, and any layer may import it.
+6. The panel kit's `components/` and its window host are imported only under `ui/`, and its `foundry/` only under `host/`. Its `lib/` is pure, and any layer may import it.
 7. Wall Profile's id appears only in `host/walls/heights.js`.
 8. No import cycles.
 9. A ticker is reached only in `host/frame/schedule.js`.

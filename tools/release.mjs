@@ -9,7 +9,7 @@ import { compileScenes } from '../checks/compile.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PANEL_KIT = 'node_modules/panel-kit';
-const SHIPPED = ['module.json', 'LICENSE', 'README.md', 'CHANGELOG.md', 'NOTES.md', 'scripts', 'styles', 'icons', 'lang', 'checks/index.js', 'checks/open-tests.js', 'checks/stress.js', 'checks/panel'];
+const SHIPPED = ['module.json', 'LICENSE', 'README.md', 'CHANGELOG.md', 'NOTES.md', 'scripts', 'styles', 'templates', 'icons', 'lang', 'checks/index.js', 'checks/open-tests.js', 'checks/stress.js', 'checks/panel'];
 const TEST_SCENES = 'packs/check-scenes';
 
 // A kit linked from the sibling folder is its whole repo, so only what its package publishes ships.

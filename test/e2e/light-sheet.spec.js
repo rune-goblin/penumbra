@@ -14,7 +14,7 @@ async function openScene(gmPage) {
   await gmPage.evaluate(async () => {
     const lights = await import('/modules/penumbra/scripts/host/scene/lights.js');
     const saves = [];
-    const hook = Hooks.on('updateAmbientLight', (doc, changes, options) => { saves.push({ keys: Object.keys(foundry.utils.flattenObject(changes)).filter((k) => k !== '_id'), sheet: !!options.penumbraSheet }); });
+    const hook = Hooks.on('updateAmbientLight', (doc, changes, options) => { saves.push({ keys: Object.keys(foundry.utils.flattenObject(changes)).filter((k) => k !== '_id'), sheet: !!options.panelSession }); });
     const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && el.offsetParent !== null;
     const text = (el) => el?.textContent.trim().replace(/\s+/g, ' ') ?? null;
     globalThis.e2e = {
@@ -82,7 +82,7 @@ test("the sheet keeps Foundry's tabs, with Light type pinned above them and Penu
       types: [...type.querySelectorAll('button')].filter((b) => /Point|Spotlight|Directional/.test(b.textContent)).map((b) => [e2e.text(b), b.classList.contains('pn-active')]),
       softFields: [...root.querySelectorAll('.pn-soft-shadows [name]')].map((f) => f.name),
       tintIn: e2e.text(e2e.field('flags.penumbra.shadows.tint').closest('fieldset').querySelector('legend')),
-      preview: root.querySelector('footer .pn-footer-switch input').checked,
+      preview: root.querySelector('footer .panel-footer-switch input').checked,
       resetAdvanced: e2e.shown([...root.querySelectorAll('footer button')].find((b) => /Reset Advanced/.test(b.textContent))),
       hints: [...root.querySelectorAll('.tab.active p.hint')].filter(e2e.shown).length,
       help: root.querySelectorAll('.tab.active .pn-help[data-tooltip]').length
@@ -162,10 +162,10 @@ test('with Preview off the light shows as it was when the sheet opened, and the 
   const sheet = gmPage.locator('form.ambient-light-config');
   await setField(sheet, 'config.dim', 8);
   await gmPage.waitForFunction(() => e2e.light.config.dim === 8);
-  const preview = sheet.locator('footer .pn-footer-switch input');
+  const preview = sheet.locator('footer .panel-footer-switch input');
   await preview.uncheck();
   await gmPage.waitForFunction(() => e2e.light.config.dim === 6);
-  const marks = () => gmPage.evaluate(() => [...e2e.root().querySelectorAll('[name].pn-changed')].map((f) => f.name));
+  const marks = () => gmPage.evaluate(() => [...e2e.root().querySelectorAll('[name][data-panel-waiting]')].map((f) => f.name));
   const off = await marks();
   await gmPage.waitForTimeout(400);
   const held = await gmPage.evaluate(() => e2e.field('config.dim').value);
