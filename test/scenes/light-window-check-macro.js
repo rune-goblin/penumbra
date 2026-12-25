@@ -66,8 +66,8 @@
     baseline: [close, { do: "update", type: "AmbientLight", id: "aim", changes: { x: 960, y: 900 } }, { do: "update", type: "AmbientLight", id: "lamp", changes: { x: 960, y: 500 } }, pan],
     steps: [
       {
-        title: "The beam follows its target", conditions: "The spotlight's window is open. Its pool of light lies below the lamp on the map.", you: "Choose Lighting Controls. Drag the target's icon, in the pool, down the map.",
-        expect: "The pool of light moves down the map with the icon, and the window stays open.", pass: "The pool follows the icon.", fail: "The pool stays, jumps on release only, or the window closes.",
+        title: "The beam follows its target", conditions: "The spotlight's window is open. Its light radius lies below the lamp on the map.", you: "Choose Lighting Controls. Drag the target's icon, in the light radius, down the map.",
+        expect: "The light radius moves down the map with the icon, and the window stays open.", pass: "The light radius follows the icon.", fail: "The light radius stays, jumps on release only, or the window closes.",
         setup: [open]
       },
       {
