@@ -11,7 +11,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
-    "panel-kit": "file:../panel-kit"
+    "panel-kit": "github:rune-goblin/panel-kit#4.0.0"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.5",
