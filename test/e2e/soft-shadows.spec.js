@@ -310,10 +310,12 @@ test("a directional light turned in place throws a wall's shadow to the other si
 test("a sighted token's view takes each light's soft edge, and a tall token behind a low wall shows above its shadow to a viewer who sees over the wall", async ({ gmPage }) => {
   const seen = await gmPage.evaluate(async () => {
     const { T } = e2e, sv = T.softVision;
-    const [viewer, giant] = await canvas.scene.createEmbeddedDocuments('Token', [
+    // Foundry returns documents created together in any order.
+    const made = await canvas.scene.createEmbeddedDocuments('Token', [
       { name: 'viewer', x: 1950, y: 700, sight: { enabled: true, range: 20 } },
       { name: 'giant', x: 1950, y: 815, flags: { 'wall-profile': { tokenHeight: 3 } } }
     ]);
+    const viewer = made.find((t) => t.name === 'viewer'), giant = made.find((t) => t.name === 'giant');
     viewer.object.control();
     await e2e.frames(12);
     const view = () => ({ visible: giant.object.visible, revealed: sv.revealed, revealMeshes: sv.revealMeshes.size });
