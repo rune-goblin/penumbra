@@ -243,17 +243,15 @@ test('Brightness drives Luminosity, a slider and its number box move together, a
     const group = e2e.field('flags.penumbra.bounce.spread').closest('.form-group, .pn-row');
     return [...group.querySelectorAll('input[type="range"], input[type="number"]')].map((i) => Number(i.value));
   });
-  const rotation = () => gmPage.evaluate(() => { const g = e2e.field('rotation').closest('.form-group'); return g.classList.contains('pn-dimmed') || g.classList.contains('pn-disabled') || getComputedStyle(g).opacity !== '1'; });
-  const full = await rotation();
+  const rotationLabel = () => gmPage.evaluate(() => Number(getComputedStyle(e2e.field('rotation').closest('.form-group').querySelector('label')).opacity));
+  await expect.poll(rotationLabel, 'greyed at 360°').toBeCloseTo(0.7);
   await setField(sheet, 'config.angle', 90);
   await gmPage.waitForFunction(() => e2e.light.config.angle === 90);
-  const cone = await rotation();
+  await expect.poll(rotationLabel, 'live again for a cone').toBe(1);
 
   expect(bright).toMatchObject({ luminosity: 0.8, named: 0, slider: 0.8, min: 0 });
   expect(linked.length).toBeGreaterThanOrEqual(2);
   expect(new Set(linked), 'the slider and the box hold one value').toEqual(new Set([0.9]));
-  expect(full, 'greyed at 360°').toBe(true);
-  expect(cone, 'live again for a cone').toBe(false);
 });
 
 test("a right-click on a row offers its resets, and each choice lands", async ({ gmPage }) => {
