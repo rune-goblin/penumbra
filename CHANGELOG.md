@@ -1,7 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **An open window follows a change of Foundry's theme.** Its labels and its pinned top and bottom kept the old theme's colours.
 - **The mouse wheel scrolls the light window over a slider.** It used to change the slider. Drag the slider or its number box to set it.
+- **Brightness has the same slider and number box as Penumbra's other rows.**
+- **A box that shows a word shows no unit.** Ripple Direction read "Standing °".
 - **A number box drags sideways.** Right raises the number and left lowers it, while the light follows. Shift is ten times as fast and Alt a tenth. Click the box to type. With Scale's link on, a drag or an arrow key moves both numbers.
 - **The light window reads properly in Foundry's light theme.** Its pinned top and bottom were dark, with dark text on them. Defaults, units and small notes have more contrast in both themes.
 - **Each section folds from its top left corner.** The box's edge runs down from the arrow, and a folded section is its title and a straight line. The boxes have more room inside, and section titles have no icons.

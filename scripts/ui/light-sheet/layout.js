@@ -198,7 +198,6 @@ function retitle(titleEl, name, pointLabel, what) {
 
 // The row has no name: it writes core's Luminosity field, and the form saves that field alone.
 export function addBrightnessRow(host) {
-  // step="any": a value off the step (0.33 from core's slider) stops the browser saving the whole form.
   const real = host.closest("form, .window-content, .application")?.querySelector('[name="config.luminosity"]')
     ?? host.querySelector('[name="config.luminosity"]');
   const appearance = appearanceFieldset(host);
@@ -207,16 +206,18 @@ export function addBrightnessRow(host) {
   const L = k => game.i18n.localize(`PENUMBRA.Sheet.${k}`);
   const row = document.createElement("div");
   row.className = "form-group pn-brightness";
-  const v = Number(real.value ?? 0.5);
+  const held = v => Math.min(1, Math.max(0, Number(v) || 0));
   row.innerHTML = `<label>${L("Brightness")}</label>
-    <div class="form-fields"><input type="range" min="0" max="1" step="0.05" value="${Math.max(0, v)}"><input type="number" min="0" max="1" step="any" value="${Math.max(0, v)}" style="flex:0 0 4em"></div>
+    <div class="form-fields">${kit.ui.range(null, held(real.value ?? 0.5), { min: 0, max: 1, step: 0.05 })}</div>
     <p class="hint">${L("BrightnessHint")}</p>`;
   if (after) after.after(row); else appearance.append(row);
-  const [slider, box] = row.querySelectorAll("input");
-  const push = val => { const x = Math.min(1, Math.max(0, Number(val) || 0)); slider.value = x; box.value = x; kit.setFieldValue(real, x); };
-  slider.addEventListener("input", () => push(slider.value));
-  box.addEventListener("change", () => push(box.value));
-  const pull = () => { const x = Number(real.value); if (Number.isFinite(x)) { slider.value = Math.max(0, x); box.value = Math.max(0, x); } };
+  kit.ui.finish(null, row);
+  const box = row.querySelector('input[type="number"]');
+  const push = () => { if (box.value !== "") kit.setFieldValue(real, held(box.value)); };
+  // Left alone while they agree: a number half typed ("0.50") would lose its end.
+  const pull = () => { if (Number.isFinite(Number(real.value)) && Number(box.value) !== held(real.value)) kit.showValue(box, held(real.value)); };
+  box.addEventListener("input", push);
+  box.addEventListener("change", push);
   real.addEventListener("input", pull);
   real.addEventListener("change", pull);
 }
