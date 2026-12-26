@@ -150,8 +150,18 @@
     ]
   };
 
+  // In a scene of its own: the panel holds at most 13 checks a scene.
+  const editScene = { ...roofScene, key: "editing-a-roof", title: "Editing a roof", steps: [
+      {
+        title: "The shadow follows the roof while you edit it", conditions: "The house stands in moonlight, and the outer walls have full height. The roof is 10 ft up.",
+        you: "Press Open the roof's sheet. In it, change the region's bottom elevation from 10 to 5, then close the sheet without saving.",
+        expect: "The patch of moonlight moves up the map by one square as soon as you leave the field, and moves back when the sheet closes.", pass: "The patch follows the number before anything is saved, and is as it was once the sheet is closed.", fail: "The patch stays put while you edit, or stays moved after the sheet is closed.",
+        setup: [...sides(TALL), pan], run: [{ label: "Open the roof's sheet", js: 'canvas.scene.regions.find(r => r.flags["guided-test"]?.id === "roof").sheet.render({ force: true });\nreturn "The roof\'s sheet is open.";' }]
+      }
+  ] };
+
   return guided.api.build({
-    test, scenes: [roofScene],
+    test, scenes: [roofScene, editScene],
     report: { modules: ["penumbra", "wall-profile"], settings: ["general.quality", "general.lightBlend", "general.brightnessAt", "bounce.enabled"].map(key => `penumbra.${key}`), calls: ["penumbra:status"] }
   });
 })();
