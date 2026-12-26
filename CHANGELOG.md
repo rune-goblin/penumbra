@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **An empty checkbox in the light window has an outline** in Foundry's dark theme.
 - **An open window follows a change of Foundry's theme.** Its labels and its pinned top and bottom kept the old theme's colours.
 - **The mouse wheel scrolls the light window over a slider.** It used to change the slider. Drag the slider or its number box to set it.
 - **Brightness has the same slider and number box as Penumbra's other rows.**
